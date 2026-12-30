@@ -157,7 +157,6 @@ function Library() {
       {/* HERO SECTION */}
       <section className="library-hero position-relative text-center overflow-visible">
         <div className="library-hero-content position-relative z-2">
-          {/* mb-1 se title aur subtitle ke beech ka space clean aur compact ho gaya */}
           <h1 className="fw-bold mb-1 library-title">SAFAR EBOOKS Digital Library</h1>
           <p className="fw-semibold mt-0 mb-4 library-subtitle">
             Read online, subscribe for VIP access, or order copies directly from major stores.
@@ -171,7 +170,6 @@ function Library() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
-            {/* Category + language stay on ONE line, even on phones */}
             <div className="library-select-row">
               <select
                 className="rounded-pill px-4 py-2 border-0 shadow-sm"
@@ -229,67 +227,126 @@ function Library() {
               if (!book || !book._id) return null;
 
               const action = getBookAction(book, user, "Read eBook");
+              const hasExternal = book.kindleUrl || book.amazonPrintUrl || book.flipkartPrintUrl;
+
               return (
                 <div
-                  className="library-card position-relative rounded-4 overflow-hidden shadow-sm"
+                  className="library-card d-flex flex-column rounded-4"
                   key={book._id}
                   onClick={() => navigate(`/book/${book._id}`)}
                 >
-                  <div className="card-badges position-absolute d-flex gap-1 z-3">
-                    {book.isFree ? (
-                      <span className="badge-sm badge-free rounded-1 fw-bold text-uppercase px-2 py-1">FREE</span>
-                    ) : book.isSubscriptionRequired ? (
-                      <span className="badge-sm badge-vip rounded-1 fw-bold text-uppercase px-2 py-1">👑 VIP</span>
-                    ) : book.price > 0 ? (
-                      <span className="badge-sm badge-paid rounded-1 fw-bold text-uppercase px-2 py-1">₹{book.price}</span>
-                    ) : null}
+                  {/* Cover Image Area */}
+                  <div className="library-card-img-wrap position-relative">
+                    <img
+                      src={getImageUrl(book)}
+                      alt={book.title || "Book Cover"}
+                      className="library-card-img"
+                    />
+
+                    <button
+                      type="button"
+                      className="wishlist-icon position-absolute rounded-circle d-flex align-items-center justify-content-center border-0"
+                      aria-label="Add to Wishlist"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleWishlist(book._id);
+                      }}
+                    >
+                      {wishlist.includes(book._id) ? (
+                        <FaHeart color="#ff4757" size={14} />
+                      ) : (
+                        <FaRegHeart color="#4A3B47" size={14} />
+                      )}
+                    </button>
                   </div>
 
-                  <button
-                    type="button"
-                    className="wishlist-icon position-absolute rounded-circle d-flex align-items-center justify-content-center border-0 z-3"
-                    aria-label="Add to Wishlist"
-                    onClick={(e) => { e.stopPropagation(); toggleWishlist(book._id); }}
-                  >
-                    {wishlist.includes(book._id) ? <FaHeart color="#ff4757" size={16} /> : <FaRegHeart color="#fff" size={16} />}
-                  </button>
+                  {/* Soft Compact Body */}
+                  <div className="library-card-body d-flex flex-column flex-grow-1">
+                    <h3 className="card-title fw-bold text-truncate mb-0" title={book.title}>
+                      {book.title}
+                    </h3>
+                    <p className="card-author text-truncate mb-2">
+                      {book.author}
+                    </p>
 
-                  <img src={getImageUrl(book)} alt={book.title || "Book Cover"} />
+                    <div className="card-price-row d-flex align-items-center mb-2">
+                      {book.isFree ? (
+                        <span className="meta-pill meta-free">FREE</span>
+                      ) : book.isSubscriptionRequired ? (
+                        <span className="meta-pill meta-vip">VIP</span>
+                      ) : book.price > 0 ? (
+                        <span className="card-price fw-bold">₹{book.price}</span>
+                      ) : (
+                        <span className="meta-pill meta-store">STORE</span>
+                      )}
+                    </div>
 
-                  <div className="library-card-content position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end p-3">
-                    <h3 className="card-title fw-bold text-truncate mb-1">{book.title}</h3>
-                    <p className="card-author text-truncate mb-2">{book.author}</p>
-
-                    <div className="action-button-group d-flex flex-column gap-2" onClick={(e) => e.stopPropagation()}>
+                    {/* Action Row: Main Button + Inline Square Store Icons */}
+                    <div
+                      className="card-action-row d-flex align-items-center gap-2 mt-auto"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       {action && (
                         <button
-                          className={`btn-action w-100 border-0 rounded-3 fw-bold d-flex align-items-center justify-content-center gap-2 py-2 ${
-                            action.kind === "buy" ? "btn-buy" : action.kind === "vip" ? "btn-vip" : "btn-read"
+                          type="button"
+                          className={`btn-action flex-grow-1 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2 ${
+                            action.kind === "buy"
+                              ? "btn-buy"
+                              : action.kind === "vip"
+                              ? "btn-vip"
+                              : "btn-read"
                           }`}
                           onClick={(e) => handleActionClick(e, book, action)}
                         >
-                          {action.kind === "buy" ? <FaShoppingCart size={13} /> : <FaBookReader size={13} />}
+                          {action.kind === "buy" ? (
+                            <FaShoppingCart size={12} />
+                          ) : (
+                            <FaBookReader size={12} />
+                          )}
                           {action.label}
                         </button>
                       )}
 
-                      <div className="external-store-links d-flex gap-1">
-                        {book.kindleUrl && (
-                          <a href={book.kindleUrl} target="_blank" rel="noreferrer" className="store-btn kindle flex-fill d-flex align-items-center justify-content-center gap-1 text-decoration-none rounded-2 py-1" title="Read on Kindle">
-                            <FaBookOpen size={11} /> Kindle
-                          </a>
-                        )}
-                        {book.amazonPrintUrl && (
-                          <a href={book.amazonPrintUrl} target="_blank" rel="noreferrer" className="store-btn amazon flex-fill d-flex align-items-center justify-content-center gap-1 text-decoration-none rounded-2 py-1" title="Buy Physical Copy on Amazon">
-                            <FaAmazon size={11} /> Amazon
-                          </a>
-                        )}
-                        {book.flipkartPrintUrl && (
-                          <a href={book.flipkartPrintUrl} target="_blank" rel="noreferrer" className="store-btn flipkart flex-fill d-flex align-items-center justify-content-center gap-1 text-decoration-none rounded-2 py-1" title="Buy Physical Copy on Flipkart">
-                            <FaShoppingBag size={11} /> Flipkart
-                          </a>
-                        )}
-                      </div>
+                      {hasExternal && (
+                        <div className="external-store-links d-flex align-items-center gap-1 flex-shrink-0">
+                          {book.kindleUrl && (
+                            <a
+                              href={book.kindleUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="store-square-btn"
+                              title="Read on Kindle"
+                              aria-label="Read on Kindle"
+                            >
+                              <FaBookOpen size={12} />
+                            </a>
+                          )}
+                          {book.amazonPrintUrl && (
+                            <a
+                              href={book.amazonPrintUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="store-square-btn"
+                              title="Buy on Amazon"
+                              aria-label="Buy on Amazon"
+                            >
+                              <FaAmazon size={12} />
+                            </a>
+                          )}
+                          {book.flipkartPrintUrl && (
+                            <a
+                              href={book.flipkartPrintUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="store-square-btn"
+                              title="Buy on Flipkart"
+                              aria-label="Buy on Flipkart"
+                            >
+                              <FaShoppingBag size={12} />
+                            </a>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

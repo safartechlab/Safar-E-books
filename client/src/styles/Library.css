@@ -36,7 +36,7 @@
   margin-top: 0 !important;
   margin-bottom: 24px !important;
   color: var(--color-plum);
-  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
   font-size: clamp(13px, 1.4vw, 17px);
   font-weight: 600;
   line-height: 1.5;
@@ -44,7 +44,7 @@
 
 .library-hero-wave {
   position: absolute;
-  bottom: -2;
+  bottom: -2px;
   left: 0;
   width: 100%;
   height: 140px;
@@ -102,149 +102,167 @@
   color: var(--color-deep-mauve);
 }
 
+/* Grid */
 .library-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+  gap: 22px;
 }
 
+/* Soft Tinted Compact Card */
 .library-card {
-  background-color: var(--color-blush);
-  height: 320px;
-  border: 1px solid var(--color-border);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #fdf7f6;
+  border: 1px solid #e8d8dc;
+  padding: 10px;
   cursor: pointer;
-  position: relative;
+  min-width: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .library-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--color-rose-mauve);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(74, 59, 71, 0.1);
+  border-color: var(--color-rose-mauve, #c9aeb5);
 }
 
-.library-card img {
+/* Cover Image Wrapper */
+.library-card-img-wrap {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--color-blush, #f4e8e9);
+  margin-bottom: 10px;
+}
+
+.library-card-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.3s ease;
 }
 
-.card-badges {
-  top: 10px;
-  left: 10px;
-  z-index: 3;
+.library-card:hover .library-card-img {
+  transform: scale(1.025);
 }
 
-.badge-sm {
-  font-size: 10px;
-  letter-spacing: .5px;
-}
-
-.badge-free {
-  background-color: var(--color-plum);
-  color: var(--color-light-blush);
-}
-
-.badge-vip {
-  background-color: var(--color-deep-mauve);
-  color: var(--color-light-blush);
-}
-
-.badge-paid {
-  background-color: var(--color-dusty-mauve);
-  color: var(--color-light-blush);
-}
-
+/* Round White Heart (bottom-right so SAFAR title stays clear) */
 .wishlist-icon {
-  top: 10px;
-  right: 10px;
-  width: 32px;
-  height: 32px;
-  background: rgba(74, 59, 71, 0.45);
-  backdrop-filter: blur(4px);
-  transition: transform .2s ease, background .2s ease;
+  bottom: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(74, 59, 71, 0.18);
+  transition: transform 0.2s ease, background 0.2s ease;
   z-index: 3;
 }
 
 .wishlist-icon:hover {
-  transform: scale(1.12);
-  background: rgba(74, 59, 71, 0.85);
+  transform: scale(1.1);
+  background: #ffffff;
 }
 
-.library-card-content {
-  background: linear-gradient(
-    to top,
-    rgba(42, 34, 39, 0.95) 0%,
-    rgba(74, 59, 71, 0.72) 55%,
-    transparent 100%
-  );
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-  z-index: 2;
-}
-
-.library-card:hover .library-card-content {
-  opacity: 1;
-  visibility: visible;
+/* Compact Card Body */
+.library-card-body {
+  padding: 0 2px;
+  min-width: 0;
 }
 
 .card-title {
-  font-size: 14px;
-  color: var(--color-light-blush);
+  font-family: var(--font-serif, "Playfair Display", Georgia, serif);
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--color-deep-mauve, #4a3b47);
 }
 
 .card-author {
-  font-size: 11px;
-  color: var(--color-blush);
+  font-size: 11.5px;
+  color: var(--color-muted-purple, #785f70);
+  line-height: 1.35;
+}
+
+.card-price-row {
+  min-height: 22px;
+}
+
+.card-price {
+  font-size: 15px;
+  color: var(--color-deep-mauve, #4a3b47);
+}
+
+.meta-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.meta-free {
+  background-color: #f0e3e6;
+  color: var(--color-plum, #5d4857);
+}
+
+.meta-vip {
+  background-color: var(--color-deep-mauve, #4a3b47);
+  color: var(--color-light-blush, #f7eceb);
+}
+
+.meta-store {
+  background-color: transparent;
+  color: var(--color-muted-purple, #785f70);
+  border: 1px solid #e8d8dc;
+}
+
+/* Soft Mauve/Blush Button (dark plum only on hover) */
+.card-action-row {
+  min-height: 36px;
 }
 
 .btn-action {
-  font-size: 12px;
-  transition: background .2s ease;
+  height: 36px;
+  font-size: 12.5px;
+  border: 1px solid #e2cdd2;
+  background-color: #f2e4e6;
+  color: var(--color-deep-mauve, #4a3b47);
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-read {
-  background-color: var(--color-dusty-mauve);
-  color: var(--color-light-blush);
-}
-
+.btn-action:hover,
+.btn-buy:hover,
+.btn-vip:hover,
 .btn-read:hover {
-  background-color: var(--color-muted-purple);
+  background-color: var(--color-plum, #5d4857);
+  border-color: var(--color-plum, #5d4857);
   color: #ffffff;
 }
 
-.btn-vip {
-  background-color: var(--color-plum);
-  color: var(--color-light-blush);
+/* Inline Square External Store Icon Button */
+.store-square-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background-color: #f2e4e6;
+  color: var(--color-deep-mauve, #4a3b47);
+  border: 1px solid #e2cdd2;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-vip:hover {
-  background-color: var(--color-deep-mauve);
+.store-square-btn:hover {
+  background-color: var(--color-plum, #5d4857);
+  border-color: var(--color-plum, #5d4857);
   color: #ffffff;
 }
 
-.btn-buy {
-  background-color: var(--color-muted-purple);
-  color: #ffffff;
-}
-
-.btn-buy:hover {
-  background-color: var(--color-deep-mauve);
-  color: #ffffff;
-}
-
-.store-btn {
-  font-size: 10px;
-  background: rgba(241, 229, 226, 0.2);
-  color: var(--color-light-blush);
-  transition: background 0.2s ease;
-}
-
-.store-btn:hover {
-  background: rgba(241, 229, 226, 0.4);
-  color: #ffffff;
+.library-select-row {
+  display: contents;
 }
 
 @media (max-width: 768px) {
@@ -260,42 +278,6 @@
     width: 100%;
   }
 
-  .library-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-    gap: 14px;
-  }
-
-  .library-card {
-    height: 260px;
-    min-width: 0;
-  }
-
-  .library-card .external-store-links {
-    display: none !important;
-  }
-
-  .library-card-content {
-    padding: 10px !important;
-  }
-
-  .card-title {
-    font-size: 12.5px;
-  }
-
-  .wishlist-icon {
-    top: 8px;
-    right: 8px;
-    width: 28px;
-    height: 28px;
-  }
-}
-
-.library-select-row {
-  display: contents;
-}
-
-@media (max-width: 768px) {
   .library-select-row {
     display: flex;
     flex-wrap: nowrap;
@@ -315,22 +297,48 @@
   .library-top {
     gap: 10px !important;
   }
-}
 
-@media (hover: none), (max-width: 768px) {
-  .library-card-content {
-    opacity: 1;
-    visibility: visible;
-    background: linear-gradient(
-      to top,
-      rgba(42, 34, 39, 0.96) 0%,
-      rgba(74, 59, 71, 0.7) 38%,
-      transparent 72%
-    );
+  .library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
-  .library-card:hover {
-    transform: none;
+  .library-card {
+    padding: 8px;
+  }
+
+  .library-card-img-wrap {
+    margin-bottom: 8px;
+    border-radius: 8px;
+  }
+
+  .card-title {
+    font-size: 13.5px;
+  }
+
+  .card-author {
+    font-size: 11px;
+  }
+
+  .card-price {
+    font-size: 13.5px;
+  }
+
+  .wishlist-icon {
+    bottom: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .btn-action {
+    height: 32px;
+    font-size: 11.5px;
+  }
+
+  .store-square-btn {
+    width: 32px;
+    height: 32px;
   }
 }
 
@@ -341,12 +349,7 @@
   }
 
   .library-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-  }
-
-  .library-card {
-    height: 235px;
   }
 
   .filter-tab {

@@ -7,26 +7,34 @@
 
 .navbar-custom.scrolled {
   background: rgba(158, 129, 137, 0.85);
+  /* Tip: For sharper logo contrast when scrolling, you can swap the line above with:
+     background: rgba(247, 236, 235, 0.92); */
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 8px 25px rgba(62, 50, 57, 0.08);
 }
 
-.logo-text {
-  font-size: 24px;
-  color: var(--color-deep-mauve, #4A3B47);
+.logo-container {
   cursor: pointer;
   flex-shrink: 0;
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  overflow: visible;
 }
 
-.brand-title-text {
-  font-family: var(--font-serif, "Playfair Display", Georgia, serif);
-  white-space: nowrap;
+.navbar-logo-img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transform: scale(3.8);
+  transform-origin: left center;
+  transition: transform 0.3s ease;
 }
 
-.brand-book-icon {
-  font-size: 20px;
+.navbar-custom.scrolled .navbar-logo-img {
+  transform: scale(3.1);
 }
 
 .nav-links a {
@@ -48,8 +56,13 @@
   transition: 0.3s;
 }
 
-.nav-links a:hover::after { width: 100%; }
-.nav-links a:hover { color: var(--brand-amber, #A48794); }
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: var(--brand-amber, #A48794);
+}
 
 .login-btn {
   background: var(--brand-primary, #5D4857) !important;
@@ -88,50 +101,56 @@
   transform: scale(1.06);
 }
 
-.avatar-sm { 
-  width: 100%; 
-  height: 100%; 
-  object-fit: cover; 
+.avatar-sm {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.avatar-lg { 
-  width: 70px; 
-  height: 70px; 
-  object-fit: cover; 
+.avatar-lg {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
 }
 
-.profile-dropdown { 
+.profile-dropdown {
   background: linear-gradient(
     to bottom,
     var(--color-light-blush, #fcf9f9) 0%,
     var(--color-blush, #f4e8e9) 55%,
     var(--color-soft-rose, #ecd8db) 100%
   ) !important;
-  width: 230px; 
-  z-index: 9999; 
+  width: 230px;
+  z-index: 9999;
 }
 
-.profile-dropdown button:hover { 
-  background: var(--color-cream-bg); 
+.profile-dropdown button:hover {
+  background: var(--color-cream-bg);
 }
 
-.popup-overlay { 
-  background: var(--modal-overlay-bg); 
-  backdrop-filter: blur(2px); 
-  z-index: 9999; 
+.popup-overlay {
+  background: var(--modal-overlay-bg);
+  backdrop-filter: blur(2px);
+  z-index: 9999;
 }
 
-.popup-box { 
-  width: 520px; 
-  max-width: 90%; 
-  max-height: 90vh; 
-  overflow-y: auto; 
-  animation: popup .3s ease; 
+.popup-box {
+  width: 520px;
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: popup 0.3s ease;
 }
 
 @keyframes popup {
-  from { opacity: 0; transform: scale(.8); }
-  to   { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @media (max-width: 991.98px) {
@@ -166,17 +185,17 @@
 }
 
 @media (max-width: 768px) {
-  .logo-text {
-    font-size: 17px !important;
+  .logo-container {
+    height: 38px;
   }
 
-  .brand-title-text {
-    white-space: nowrap !important;
-    display: inline-block;
+  .navbar-logo-img {
+    height: 38px;
+    transform: scale(3.5);
   }
 
-  .brand-book-icon {
-    font-size: 16px;
+  .navbar-custom.scrolled .navbar-logo-img {
+    transform: scale(2.8);
   }
 
   .login-btn-text {
@@ -225,11 +244,18 @@
   .popup-box {
     padding: 1rem !important;
   }
+
   .nav-content {
     width: 210px !important;
     max-width: 65% !important;
   }
-  .logo-text {
-    font-size: 15.5px !important;
+
+  .logo-container {
+    height: 34px;
+  }
+
+  .navbar-logo-img {
+    height: 34px;
+    transform: scale(3.5);
   }
 }

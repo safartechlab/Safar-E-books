@@ -1,6 +1,6 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
-import { FaBookOpen, FaBars, FaUserShield } from "react-icons/fa";
+import { FaBars, FaUserShield } from "react-icons/fa";
 
 import API from "../api/axios";
 import useSiteInfo from "../hooks/useSiteInfo";
@@ -14,6 +14,7 @@ import ResetPasswordForm from "../components/ResetPasswordForm";
 import { toast } from "react-toastify";
 import "../styles/Navbar.css";
 
+import safarLogo from "../assets/images/safar-logo.png";
 import maleAvatar from "../assets/images/male-avatar.png";
 import femaleAvatar from "../assets/images/female-avatar.png";
 import loginIcon from "../assets/images/login.png";
@@ -150,12 +151,15 @@ function Navbar() {
       >
         {/* Logo */}
         <div
-          className="d-flex align-items-center gap-2 logo-text"
+          className="d-flex align-items-center logo-container"
           role="button"
           onClick={() => navigate("/")}
         >
-          <FaBookOpen className="brand-book-icon flex-shrink-0" />
-          <span className="fw-bold brand-title-text">{info.siteName}</span>
+          <img
+            src={safarLogo}
+            alt={info.siteName || "Safar E-Books"}
+            className="navbar-logo-img"
+          />
         </div>
 
         {/* Links & Mobile Drawer */}
@@ -237,31 +241,31 @@ function Navbar() {
                         className="w-100 border-0 bg-transparent text-start px-3 py-2"
                         onClick={() => { setShowProfileMenu(false); navigate("/profile"); }}
                       >
-                         My Profile
+                        My Profile
                       </button>
                       <button
                         className="w-100 border-0 bg-transparent text-start px-3 py-2"
                         onClick={() => navigate("/wishlist")}
                       >
-                         Favorites
+                        Favorites
                       </button>
                       <button
                         className="w-100 border-0 bg-transparent text-start px-3 py-2"
                         onClick={() => { setShowProfileMenu(false); navigate("/my-purchases"); }}
                       >
-                         My Purchases
+                        My Purchases
                       </button>
                       <button
                         className="w-100 border-0 bg-transparent text-start px-3 py-2"
                         onClick={() => { setShowProfileMenu(false); navigate("/reading-history"); }}
                       >
-                         Reading History
+                        Reading History
                       </button>
                       <button
                         className="w-100 border-0 bg-transparent text-start px-3 py-2 text-danger fw-semibold"
                         onClick={handleLogout}
                       >
-                         Logout
+                        Logout
                       </button>
                     </div>
                   )}
