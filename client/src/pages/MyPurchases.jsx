@@ -1,3 +1,5 @@
+import Pagination from "../components/Pagination";
+import usePagination from "../hooks/usePagination";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { NO_COVER_IMAGE } from "../utils/fileUrl";
@@ -157,6 +159,8 @@ function MyPurchases() {
     }
   };
 
+  const { pageItems, totalPages, pagerProps } = usePagination(orders, 8);
+
   const capitalize = (str) => (str ? str.charAt(0).toUpperCase() + str.slice(1) : "");
 
   const subscriptionTitle = (order) => {
@@ -192,7 +196,7 @@ function MyPurchases() {
           </div>
         ) : (
           <div className="orders-list">
-            {orders.map((order) => (
+            {pageItems.map((order) => (
               <div className="order-card" key={order._id}>
                 {order.type === "book" && order.book ? (
                   <img
@@ -256,6 +260,7 @@ function MyPurchases() {
             ))}
           </div>
         )}
+        {totalPages > 1 && <Pagination {...pagerProps} />}
       </div>
     </div>
   );

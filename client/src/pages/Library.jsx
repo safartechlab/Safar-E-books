@@ -1,5 +1,4 @@
 import { useEffect, useState, useMemo, useCallback } from "react";
-import { NO_COVER_IMAGE } from "../utils/fileUrl";
 import API from "../api/axios";
 import { getBookAction, getStoredUser, openLoginPopup } from "../utils/bookAccess";
 import { startPayment } from "../utils/payment";
@@ -7,15 +6,9 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import "../styles/Library.css";
 import useOptions from "../hooks/useOptions";
-import {
-  FaHeart,
-  FaRegHeart,
-  FaAmazon,
-  FaBookReader,
-  FaBookOpen,
-  FaShoppingBag,
-  FaShoppingCart,
-} from "react-icons/fa";
+import BookCard from "../components/BookCard";
+import Pagination from "../components/Pagination";
+import usePagination from "../hooks/usePagination";
 
 import {
   addToWishlist,
@@ -27,7 +20,7 @@ const ACCESS_FROM_QUERY = { free: "Free", vip: "VIP", paid: "Paid" };
 
 function Library() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [books, setBooks] = useState([]);
   const [filteredBooks, setFilteredBooks] = useState([]);
@@ -119,14 +112,22 @@ function Library() {
     setFilteredBooks(data);
   }, [books, category, language, accessFilter, search]);
 
-  const getImageUrl = (book) => {
-    const rawImage = book?.coverImage || book?.image || book?.imageUrl;
-    if (!rawImage) return NO_COVER_IMAGE;
-    if (rawImage.startsWith("http")) return rawImage;
-    const baseURL = API.defaults.baseURL
-      ? API.defaults.baseURL.replace(/\/api\/?$/, "")
-      : "http://localhost:5000";
-    return `${baseURL}${rawImage.startsWith("/") ? "" : "/"}${rawImage}`;
+  // The page number is kept in the address so "Back" returns to the same page.
+  const { pageItems, totalPages, pagerProps } = usePagination(
+    filteredBooks,
+    12,
+    `${category}|${language}|${accessFilter}|${search}`,
+    Number(searchParams.get("page")) || 1
+  );
+  const changePage = (next) => {
+    pagerProps.onChange(next);
+    setSearchParams(
+      (params) => {
+        params.set("page", next);
+        return params;
+      },
+      { replace: true }
+    );
   };
 
   const handleActionClick = (e, book, action) => {
@@ -146,6 +147,13 @@ function Library() {
         bookId: book._id,
         onSuccess: () => setUser(getStoredUser() || {}),
       });
+      return;
+    }
+
+    if (action.kind === "vip") {
+      if (window.confirm("This book requires a VIP Subscription. Would you like to view subscription plans?")) {
+        navigate("/pricing");
+      }
       return;
     }
 
@@ -223,139 +231,26 @@ function Library() {
 
         <div className="library-grid">
           {filteredBooks.length > 0 ? (
-            filteredBooks.map((book) => {
+            pageItems.map((book) => {
               if (!book || !book._id) return null;
 
-              const action = getBookAction(book, user, "Read eBook");
-              const hasExternal = book.kindleUrl || book.amazonPrintUrl || book.flipkartPrintUrl;
-
               return (
-                <div
-                  className="library-card d-flex flex-column rounded-4"
+                <BookCard
                   key={book._id}
-                  onClick={() => navigate(`/book/${book._id}`)}
-                >
-                  {/* Cover Image Area */}
-                  <div className="library-card-img-wrap position-relative">
-                    <img
-                      src={getImageUrl(book)}
-                      alt={book.title || "Book Cover"}
-                      className="library-card-img"
-                    />
-
-                    <button
-                      type="button"
-                      className="wishlist-icon position-absolute rounded-circle d-flex align-items-center justify-content-center border-0"
-                      aria-label="Add to Wishlist"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        toggleWishlist(book._id);
-                      }}
-                    >
-                      {wishlist.includes(book._id) ? (
-                        <FaHeart color="#ff4757" size={14} />
-                      ) : (
-                        <FaRegHeart color="#4A3B47" size={14} />
-                      )}
-                    </button>
-                  </div>
-
-                  {/* Soft Compact Body */}
-                  <div className="library-card-body d-flex flex-column flex-grow-1">
-                    <h3 className="card-title fw-bold text-truncate mb-0" title={book.title}>
-                      {book.title}
-                    </h3>
-                    <p className="card-author text-truncate mb-2">
-                      {book.author}
-                    </p>
-
-                    <div className="card-price-row d-flex align-items-center mb-2">
-                      {book.isFree ? (
-                        <span className="meta-pill meta-free">FREE</span>
-                      ) : book.isSubscriptionRequired ? (
-                        <span className="meta-pill meta-vip">VIP</span>
-                      ) : book.price > 0 ? (
-                        <span className="card-price fw-bold">₹{book.price}</span>
-                      ) : (
-                        <span className="meta-pill meta-store">STORE</span>
-                      )}
-                    </div>
-
-                    {/* Action Row: Main Button + Inline Square Store Icons */}
-                    <div
-                      className="card-action-row d-flex align-items-center gap-2 mt-auto"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      {action && (
-                        <button
-                          type="button"
-                          className={`btn-action flex-grow-1 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2 ${
-                            action.kind === "buy"
-                              ? "btn-buy"
-                              : action.kind === "vip"
-                              ? "btn-vip"
-                              : "btn-read"
-                          }`}
-                          onClick={(e) => handleActionClick(e, book, action)}
-                        >
-                          {action.kind === "buy" ? (
-                            <FaShoppingCart size={12} />
-                          ) : (
-                            <FaBookReader size={12} />
-                          )}
-                          {action.label}
-                        </button>
-                      )}
-
-                      {hasExternal && (
-                        <div className="external-store-links d-flex align-items-center gap-1 flex-shrink-0">
-                          {book.kindleUrl && (
-                            <a
-                              href={book.kindleUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="store-square-btn"
-                              title="Read on Kindle"
-                              aria-label="Read on Kindle"
-                            >
-                              <FaBookOpen size={12} />
-                            </a>
-                          )}
-                          {book.amazonPrintUrl && (
-                            <a
-                              href={book.amazonPrintUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="store-square-btn"
-                              title="Buy on Amazon"
-                              aria-label="Buy on Amazon"
-                            >
-                              <FaAmazon size={12} />
-                            </a>
-                          )}
-                          {book.flipkartPrintUrl && (
-                            <a
-                              href={book.flipkartPrintUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="store-square-btn"
-                              title="Buy on Flipkart"
-                              aria-label="Buy on Flipkart"
-                            >
-                              <FaShoppingBag size={12} />
-                            </a>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
+                  book={book}
+                  action={getBookAction(book, user, "Read eBook")}
+                  inWishlist={wishlist.includes(book._id)}
+                  onOpen={() => navigate(`/book/${book._id}`)}
+                  onAction={handleActionClick}
+                  onToggleWishlist={toggleWishlist}
+                />
               );
             })
           ) : (
             <h3 className="no-books text-center text-secondary w-100">No books match your selection.</h3>
           )}
         </div>
+        {totalPages > 1 && <Pagination {...pagerProps} onChange={changePage} />}
       </section>
     </div>
   );

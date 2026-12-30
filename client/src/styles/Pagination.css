@@ -72,3 +72,11 @@
     font-size: 12px;
   }
 }
+
+/* Phones: keep the buttons on one line */
+@media (max-width: 420px) {
+  .app-pagination-controls button[aria-label="First page"],
+  .app-pagination-controls button[aria-label="Last page"] {
+    display: none;
+  }
+}

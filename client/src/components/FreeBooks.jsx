@@ -3,6 +3,7 @@ import BookShelf from "./BookShelf";
 function FreeBooks() {
   return (
     <BookShelf
+      libraryCards
       title="Free Books"
       subtitle="Start reading right away — no payment needed."
       access="free"

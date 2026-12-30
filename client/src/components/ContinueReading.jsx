@@ -5,9 +5,11 @@ import API from "../api/axios";
 import { toast } from "react-toastify";
 
 import "../styles/ContinueReading.css";
+import "../styles/Library.css";
+import "../styles/NewArrivals.css";
 
 const PLACEHOLDER_COVER = "/placeholder-cover.jpg";
-const DISPLAY_LIMIT = 8;
+const DISPLAY_LIMIT = 6;
 
 function getStoredUser() {
   try {
@@ -97,106 +99,57 @@ function ContinueReading() {
           </h2>
         </div>
 
-        {/* Horizontal Track */}
-        <div className="cr-scroll-track">
-          {visibleItems.map((item, index) => {
+        <div className="na-scroll-track">
+          {visibleItems.map((item) => {
             const book = item.book;
             const currentPage = item.currentPage || 1;
-            const percentage = Math.min(
-              100,
-              Math.max(0, Math.round(Number(item.percentage) || 0))
-            );
+            const percentage = Math.min(100, Math.max(0, Math.round(Number(item.percentage) || 0)));
             const isFinished = percentage >= 100;
             const langQuery = item.language ? `&lang=${encodeURIComponent(item.language)}` : "";
+            const openReader = () =>
+              navigate(`/reader/${book._id}?page=${isFinished ? 1 : currentPage}${langQuery}`);
 
             return (
-              <div
-                className="cr-book-card"
-                key={item._id || book._id || index}
-                onClick={() =>
-                  navigate(
-                    isFinished
-                      ? `/reader/${book._id}?page=1${langQuery}`
-                      : `/reader/${book._id}?page=${currentPage}${langQuery}`
-                  )
-                }
-              >
-                <div className="cr-poster-wrap">
+              <div className="library-card d-flex flex-column rounded-4" key={item._id || book._id} onClick={openReader}>
+                <div className="library-card-img-wrap position-relative">
                   <img
                     src={getImageUrl(book.coverImage)}
                     alt={book.title}
-                    className="cr-poster-img"
+                    className="library-card-img"
                     onError={(e) => {
                       e.currentTarget.onerror = null;
                       e.currentTarget.src = PLACEHOLDER_COVER;
                     }}
                   />
-
-                  {/* Top-Left Progress Badge (Screenshot Match) */}
-                  <div className="cr-progress-pill">
-                    {isFinished ? "FINISHED" : `${percentage}% READ`}
-                  </div>
-
-                  {/* Desktop Hover Overlay */}
-                  <div className="cr-hover-overlay">
-                    <div className="cr-overlay-top">
-                      <span className="cr-badge-type">
-                        {book.price === 0 || !book.price ? "FREE" : `₹${book.price}`}
-                      </span>
-                    </div>
-
-                    <div className="cr-overlay-bottom">
-                      <h4 className="cr-hover-book-title">{book.title}</h4>
-                      <p className="cr-hover-book-author">{book.author || "SAFAR EBOOKS"}</p>
-                      <button
-                        type="button"
-                        className="cr-hover-read-now-btn"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigate(
-                            isFinished
-                              ? `/reader/${book._id}?page=1${langQuery}`
-                              : `/reader/${book._id}?page=${currentPage}${langQuery}`
-                          );
-                        }}
-                      >
-                        <FaBookOpen size={12} className="me-1" />
-                        {isFinished ? "Read Again" : "Continue"}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Bottom Progress Bar */}
-                  <div className="cr-progress-bar-bg">
-                    <div
-                      className="cr-progress-bar-fill"
-                      style={{ width: `${percentage}%` }}
-                    />
-                  </div>
                 </div>
 
-                {/* Footer Bar */}
-                <div
-                  className="cr-card-footer"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <button
-                    type="button"
-                    className="cr-icon-btn"
-                    title="Book Details"
-                    onClick={() => navigate(`/book/${book._id}`)}
-                  >
-                    <FaInfoCircle size={15} />
-                  </button>
+                <div className="library-card-body d-flex flex-column flex-grow-1">
+                  <h3 className="card-title fw-bold text-truncate mb-0" title={book.title}>{book.title}</h3>
+                  <p className="card-author text-truncate mb-2">{book.author}</p>
 
-                  <button
-                    type="button"
-                    className="cr-icon-btn"
-                    title="Remove"
-                    onClick={(e) => handleRemove(e, item)}
-                  >
-                    <FaTimes size={13} />
-                  </button>
+                  <div className="card-price-row d-flex align-items-center mb-2 gap-2">
+                    <div className="card-progress flex-grow-1">
+                      <span style={{ width: `${percentage}%` }} />
+                    </div>
+                    <span className="card-progress-text">{isFinished ? "Finished" : `${percentage}%`}</span>
+                  </div>
+
+                  <div className="card-action-row cr-actions d-flex align-items-center gap-1 mt-auto" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      type="button"
+                      className="btn-action flex-grow-1 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2"
+                      onClick={openReader}
+                    >
+                      <FaBookOpen size={12} />
+                      {isFinished ? "Read again" : "Continue"}
+                    </button>
+                    <button type="button" className="store-square-btn" title="Book details" aria-label="Book details" onClick={() => navigate(`/book/${book._id}`)}>
+                      <FaInfoCircle size={13} />
+                    </button>
+                    <button type="button" className="store-square-btn" title="Remove" aria-label="Remove" onClick={(e) => handleRemove(e, item)}>
+                      <FaTimes size={12} />
+                    </button>
+                  </div>
                 </div>
               </div>
             );

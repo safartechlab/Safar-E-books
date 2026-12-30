@@ -18,6 +18,7 @@ import { getFileUrl, NO_COVER_IMAGE } from "../utils/fileUrl";
 import { getBookAction, getStoredUser, openLoginPopup } from "../utils/bookAccess";
 import { startPayment } from "../utils/payment";
 import useWishlistIds from "../hooks/useWishlistIds";
+import BookCard from "./BookCard";
 import "../styles/NewArrivals.css";
 
 
@@ -38,6 +39,8 @@ function BookShelf({
   viewAllTo = "/library",
   emptyText = "No books available right now.",
   hideWhenEmpty = false,
+  hideArrows = false,
+  libraryCards = false,
 }) {
   const navigate = useNavigate();
   const trackRef = useRef(null);
@@ -136,7 +139,7 @@ function BookShelf({
 
           {!loading && books.length > 0 && (
             <div className="d-flex align-items-center gap-2 flex-shrink-0">
-              {overflowing && (
+              {overflowing && !hideArrows && (
                 <>
                   <button
                     type="button"
@@ -181,6 +184,20 @@ function BookShelf({
           <div className="na-scroll-track" ref={trackRef}>
             {books.map((book) => {
               const inWishlist = wishlistIds.has(book._id);
+
+              if (libraryCards) {
+                return (
+                  <BookCard
+                    key={book._id}
+                    book={book}
+                    action={getBookAction(book, user, "Read eBook")}
+                    inWishlist={inWishlist}
+                    onOpen={() => navigate(`/book/${book._id}`)}
+                    onAction={handleAction}
+                    onToggleWishlist={toggleWishlist}
+                  />
+                );
+              }
               const action = getBookAction(book, user, "Read Now");
               const badge = badgeFor(book);
 

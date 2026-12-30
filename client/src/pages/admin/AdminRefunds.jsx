@@ -1,3 +1,5 @@
+import Pagination from "../../components/Pagination";
+import usePagination from "../../hooks/usePagination";
 import { useEffect, useState, useCallback } from "react";
 import { Container, Table, Button, Badge, ButtonGroup, Spinner } from "react-bootstrap";
 import Swal from "sweetalert2";
@@ -93,6 +95,8 @@ function AdminRefunds() {
   useEffect(() => {
     load();
   }, [load]);
+
+  const { pageItems, totalPages, pagerProps } = usePagination(requests, 10, filter);
 
   const approve = async (r) => {
     const o = r.order || {};
@@ -198,7 +202,7 @@ function AdminRefunds() {
                   <td colSpan="8" className="text-center py-4">No requests.</td>
                 </tr>
               )}
-              {requests.map((r) => (
+              {pageItems.map((r) => (
                 <tr key={r._id}>
                   <td>{new Date(r.createdAt).toLocaleDateString()}</td>
                   <td>
@@ -256,6 +260,7 @@ function AdminRefunds() {
           </Table>
         </div>
       )}
+      {!loading && totalPages > 1 && <Pagination {...pagerProps} />}
     </Container>
   );
 }

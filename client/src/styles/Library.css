@@ -357,3 +357,56 @@
     padding: 7px 12px !important;
   }
 }
+
+/* ---- Home page rows (card design above is unchanged) ---- */
+.na-scroll-track .library-card {
+  flex: 0 0 calc((100% - 100px) / 6); /* six cards fill a wide screen */
+  min-width: 190px;
+  scroll-snap-align: start;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.na-scroll-track:has(.library-card) {
+  align-items: stretch;
+}
+
+@media (max-width: 768px) {
+  .na-scroll-track .library-card {
+    flex-basis: 145px;
+    min-width: 145px;
+    width: 145px;
+    padding: 7px;
+  }
+}
+
+/* Continue Reading: progress bar and three small buttons */
+.card-progress {
+  height: 5px;
+  border-radius: 5px;
+  background: #e8d8dc;
+  overflow: hidden;
+}
+
+.card-progress span {
+  display: block;
+  height: 100%;
+  background: var(--color-plum, #5d4857);
+}
+
+.card-progress-text {
+  font-size: 11px;
+  color: var(--color-muted-purple, #785f70);
+}
+
+.cr-actions .btn-action {
+  min-width: 0;
+  padding: 0 2px;
+}
+
+.cr-actions .btn-action svg {
+  display: none;
+}
+
+.cr-actions .store-square-btn {
+  width: 28px;
+}

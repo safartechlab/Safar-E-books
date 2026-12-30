@@ -1,3 +1,5 @@
+import Pagination from "../components/Pagination";
+import usePagination from "../hooks/usePagination";
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaBookOpen, FaTimes, FaInfoCircle, FaSearch, FaCheckCircle, FaHourglassHalf, FaBook } from "react-icons/fa";
@@ -98,6 +100,12 @@ function ReadingHistory() {
       return bTime - aTime;
     });
   }, [history, search, statusFilter, sortBy]);
+
+  const { pageItems, totalPages, pagerProps } = usePagination(
+    sortedHistory,
+    12,
+    `${search}|${statusFilter}|${sortBy}`
+  );
 
   const handleRemove = async (e, item) => {
     e.stopPropagation();
@@ -236,7 +244,7 @@ function ReadingHistory() {
         ) : (
 
           <div className="rh-grid">
-            {sortedHistory.map((item, index) => {
+            {pageItems.map((item, index) => {
               const book = item.book;
               const currentPage = item.currentPage || 1;
               const percentage = Math.min(
@@ -346,6 +354,7 @@ function ReadingHistory() {
             })}
           </div>
         )}
+        {totalPages > 1 && <Pagination {...pagerProps} />}
       </div>
     </div>
   );

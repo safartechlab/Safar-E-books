@@ -1,3 +1,5 @@
+import Pagination from "../components/Pagination";
+import usePagination from "../hooks/usePagination";
 import { useEffect, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaHeart, FaBookOpen, FaSearch, FaCrown, FaGift, FaLayerGroup } from "react-icons/fa";
@@ -94,6 +96,12 @@ function Wishlist() {
     });
     return list;
   }, [wishlist, search, categoryFilter, sortBy]);
+
+  const { pageItems, totalPages, pagerProps } = usePagination(
+    visibleItems,
+    12,
+    `${search}|${categoryFilter}|${sortBy}`
+  );
 
   const priceLabel = (b) =>
     b.isFree ? "FREE" : b.isSubscriptionRequired ? "VIP" : b.price > 0 ? `₹${b.price}` : "";
@@ -210,7 +218,7 @@ function Wishlist() {
           </div>
         ) : (
           <div className="wishlist-grid">
-            {visibleItems.map((item) => {
+            {pageItems.map((item) => {
               const book = item.book;
               if (!book) return null;
 
@@ -281,6 +289,7 @@ function Wishlist() {
             })}
           </div>
         )}
+        {totalPages > 1 && <Pagination {...pagerProps} />}
       </div>
     </div>
   );

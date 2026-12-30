@@ -78,6 +78,9 @@ const createOrder = async (req, res) => {
       if (!bookId) {
         return res.status(400).json({ success: false, message: "bookId is required" });
       }
+      if (!/^[a-f\d]{24}$/i.test(String(bookId))) {
+        return res.status(400).json({ success: false, message: "Invalid book" });
+      }
       book = await Book.findById(bookId);
       if (!book) {
         return res.status(404).json({ success: false, message: "Book not found" });

@@ -1,3 +1,4 @@
+import adminLogo from "../assets/images/safar-logo.png";
 import { useEffect, useState } from "react";
 import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import { Badge } from "react-bootstrap";
@@ -11,7 +12,6 @@ import {
   FaSignOutAlt,
   FaGlobe,
   FaStar,
-  FaBookOpen,
   FaCreditCard,
   FaUndoAlt,
   FaTags,
@@ -108,13 +108,8 @@ function AdminSidebar() {
     <aside className="aesthetic-admin-sidebar">
       {/* Brand Header */}
       <div className="sidebar-brand-box">
-        <div className="sidebar-brand-icon">
-          <FaBookOpen size={20} />
-        </div>
-        <div>
-          <h2 className="sidebar-brand-title">SAFAR EBOOKS</h2>
-          <span className="sidebar-brand-sub">Admin Workspace</span>
-        </div>
+        <img src={adminLogo} alt="SAFAR E-Books" className="sidebar-brand-logo" />
+        <span className="sidebar-brand-sub">Admin Workspace</span>
       </div>
 
       {/* Navigation Links */}
