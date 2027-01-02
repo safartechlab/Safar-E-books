@@ -1,4 +1,5 @@
 import Hero from "../components/Hero";
+import BrowseCategories from "../components/BrowseCategories";
 import NewArrivals from "../components/NewArrivals";
 import FreeBooks from "../components/FreeBooks";
 import VipBooks from "../components/VipBooks";
@@ -13,6 +14,9 @@ function Home() {
   return (
     <main className="home-page">
       {isLoggedIn ? <HomeBanner /> : <Hero />}
+
+      {/* Categories for visitors who are not logged in */}
+      {!isLoggedIn && <BrowseCategories />}
 
       {/* Reader sections */}
       {isLoggedIn && <ContinueReading />}

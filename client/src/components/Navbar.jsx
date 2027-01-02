@@ -277,11 +277,11 @@ function Navbar() {
               type="button"
               className="login-btn rounded-pill d-flex align-items-center justify-content-center fw-semibold"
               onClick={() => { setMobileMenuOpen(false); setShowPopup(true); }}
-              title="Login"
-              aria-label="Login"
+              title="Welcome back, overthinker"
+              aria-label="Sign In"
             >
-              <img src={loginIcon} alt="Login" className="login-btn-icon-img" />
-              <span className="login-btn-text">Login</span>
+              <img src={loginIcon} alt="" className="login-btn-icon-img" />
+              <span className="login-btn-text">Sign In</span>
             </button>
           )}
 

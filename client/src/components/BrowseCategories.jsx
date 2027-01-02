@@ -18,6 +18,14 @@ import "../styles/Browsecategories.css";
 
 const DISPLAY_LIMIT = 6;
 
+// Fun names shown on the home page. The key is the real category name in lowercase.
+const PLAYFUL_LABELS = {
+  "self-help": "Life & Other Bugs",
+  humor: "Serious Nonsense",
+  fiction: "Unfiltered",
+  philosophy: "Pocket Philosophy"
+};
+
 const CATEGORY_META = {
   fiction: {
     subtitle: "Explore Stories",
@@ -132,9 +140,9 @@ function BrowseCategories() {
       <div className="bc-inner-container">
         <div className="bc-header-row">
           <div className="bc-title-col">
-            <h2 className="bc-heading">Browse by Categories</h2>
+            <h2 className="bc-heading">Pick Your Detour</h2>
             <p className="bc-subtext">
-              Find your next read by genre and topic.
+              Choose a genre, blame the algorithm later.
             </p>
           </div>
 
@@ -162,6 +170,7 @@ function BrowseCategories() {
                 role="button"
                 tabIndex={0}
                 aria-label={`Browse ${cat.name} books`}
+                title={cat.name}
               >
                 <div className="bc-overlay"></div>
 
@@ -171,7 +180,7 @@ function BrowseCategories() {
                   </div>
 
                   <div className="bc-text-meta">
-                    <span className="bc-name">{cat.name}</span>
+                    <span className="bc-name">{PLAYFUL_LABELS[cat.name.toLowerCase().trim()] || cat.name}</span>
                     <span className="bc-sub">{meta.subtitle}</span>
                   </div>
                 </div>
