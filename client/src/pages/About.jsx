@@ -70,12 +70,13 @@ function About() {
       <section className="about-hero">
         <Container className="position-relative" style={{ zIndex: 2 }}>
           <div className="text-center mx-auto mb-4" style={{ maxWidth: 640 }}>
-            <h1 className="about-hero-title mb-1">About us</h1>
+            <h1 className="about-hero-title mb-1">About Us</h1>
             <p className="about-hero-subtitle mt-0 mb-4">
-              SAFAR EBOOKS is a modern digital library that connects readers with
-              thousands of books across multiple categories and languages. Our goal
-              is to make reading simple, enjoyable, and accessible for everyone.
-            </p>
+              SAFAR EBOOKS is a modern digital library built for people who prefer
+              their wisdom with a side of wit. We connect curious minds with books
+              across genres and languages—making reading simple, sharp, and
+              infinitely better than doomscrolling at 1:20 AM.
+</p>
           </div>
 
           <Row className="justify-content-center g-3 about-gallery-grid">
@@ -110,11 +111,13 @@ function About() {
         <Container>
           <div className="text-center mx-auto mb-5" style={{ maxWidth: 640 }}>
             <span className="about-eyebrow">OUR CORE PHILOSOPHY</span>
-            <h2 className="about-heading">Building a Better Reading Future</h2>
+            <h2 className="about-heading">Making Overthinking a Constructive Habit</h2>
             <p className="about-text-muted">
-              We envision a world where stories unite minds, eliminate barriers,
-              and inspire lifelong reading habits for every curious thinker.
-            </p>
+              We believe good stories shouldn’t require a dictionary, a posture
+              brace, or a trust fund. We’re building a reading future that unites
+              curious minds, skips the pretension, and keeps your brain awake past
+              bedtime.
+</p>
           </div>
 
           <Row className="g-4">
@@ -125,8 +128,7 @@ function About() {
                 </div>
                 <h3 className="vision-card-title">Readers First</h3>
                 <p className="vision-card-desc">
-                  We design responsive typography, dark/sepia modes, and bookmarking
-                  tools tailored strictly for visual comfort and long-form immersion.
+                  Responsive typography, dark and sepia modes for 2 AM existential crises, and bookmarks that actually remember where you fell asleep. Built strictly for visual comfort and zero squinting.
                 </p>
               </div>
             </Col>
@@ -138,8 +140,7 @@ function About() {
                 </div>
                 <h3 className="vision-card-title">Borderless Access</h3>
                 <p className="vision-card-desc">
-                  Curating multi-lingual literature from classic to modern indie works,
-                  instantly accessible on phones, tablets, or laptops.
+                  Multi-lingual stories ranging from timeless classics to modern indie rebels—instantly readable on phones, tablets, or laptops. Basically, an entire library that fits in your pocket without ruining your posture.
                 </p>
               </div>
             </Col>
@@ -151,8 +152,7 @@ function About() {
                 </div>
                 <h3 className="vision-card-title">Fair Ecosystem</h3>
                 <p className="vision-card-desc">
-                  Providing transparent revenue channels so authors are fairly rewarded
-                  for publishing unique, impactful digital books.
+                  Transparent revenue sharing so authors get paid fairly instead of just in “exposure.” Because great writers deserve rent money, not just applause.
                 </p>
               </div>
             </Col>
@@ -175,7 +175,7 @@ function About() {
                   <div className="usp-grid-card">
                     <FaBookOpen className="usp-icon" />
                     <h4>Digital eBooks & PDFs</h4>
-                    <p>Clean typography, responsive zoom, and adjustable reading themes.</p>
+                    <p>Crisp, clean typography, responsive zoom, and adjustable reading themes.</p>
                   </div>
                 </Col>
 
@@ -183,7 +183,7 @@ function About() {
                   <div className="usp-grid-card">
                     <FaCrown className="usp-icon" />
                     <h4>VIP Memberships</h4>
-                    <p>Unlimited access to premium bestsellers, early access, and bonus editions.</p>
+                    <p>All-access passes to bestsellers, early releases, and bonus editions. Basically, a backstage pass for people who prefer quiet corners over loud concerts.</p>
                   </div>
                 </Col>
 
@@ -191,7 +191,7 @@ function About() {
                   <div className="usp-grid-card">
                     <FaMobileAlt className="usp-icon" />
                     <h4>Cross-Device Sync</h4>
-                    <p>Resume reading on your laptop, phone, or tablet with automatic progress tracking.</p>
+                    <p>Start on your laptop at work, continue on your phone in traffic, and finish on your tablet in bed. We track your page so your brain doesn’t have to.</p>
                   </div>
                 </Col>
 
@@ -209,13 +209,13 @@ function About() {
             <Col lg={4}>
               <div className="usp-highlight-card">
                 <span className="highlight-tag">OUR ADVANTAGE</span>
-                <h3 className="highlight-heading">Why readers choose SAFAR EBOOKS</h3>
+                <h3 className="highlight-heading">Why Readers Choose SAFAR EBOOKS</h3>
                 <ul className="highlight-list">
-                  <li><FaCheck size={12} className="check-icon" /> Completely distraction-free UI</li>
-                  <li><FaCheck size={12} className="check-icon" /> Seamless Razorpay subscription checkout</li>
-                  <li><FaCheck size={12} className="check-icon" /> Amazon Kindle & Flipkart print order links</li>
-                  <li><FaCheck size={12} className="check-icon" /> Curated reviews & community ratings</li>
-                  <li><FaCheck size={12} className="check-icon" /> Fast lightweight web-first reading viewer</li>
+                  <li><FaCheck size={12} className="check-icon" /> Zero-clutter UI (no pop-ups begging for your soul)</li>
+                  <li><FaCheck size={12} className="check-icon" /> Smooth Razorpay checkout that works faster than buyer’s remorse</li>
+                  <li><FaCheck size={12} className="check-icon" /> Direct Amazon Kindle & Flipkart links when you still miss the smell of paper</li>
+                  <li><FaCheck size={12} className="check-icon" /> Honest community reviews—zero paid hype</li>
+                  <li><FaCheck size={12} className="check-icon" /> Featherlight web reader that loads before your coffee cools down</li>
                 </ul>
               </div>
             </Col>
@@ -228,7 +228,7 @@ function About() {
         <Container>
           <div className="text-center mb-4">
             <span className="about-eyebrow">PLATFORM REACH</span>
-            <h2 className="about-heading">Numbers that speak for our library</h2>
+            <h2 className="about-heading">Small Numbers, Big Opinions</h2>
           </div>
 
           <div className="proof-metrics-strip">
@@ -236,7 +236,7 @@ function About() {
               <FaUsers className="proof-icon" />
               <div className="proof-content">
                 <h3>{formatCount(stats?.readers)}</h3>
-<p>Happy Active Readers</p>
+<p>Early Believers (and counting)</p>
               </div>
             </div>
 
@@ -244,7 +244,7 @@ function About() {
               <FaBookOpen className="proof-icon" />
               <div className="proof-content">
                 <h3>{formatCount(stats?.books)}</h3>
-<p>Books Cataloged</p>
+<p>Books Worth Your Sleep</p>
               </div>
             </div>
 
@@ -254,7 +254,7 @@ function About() {
                 <h3>
   {stats?.averageRating != null ? `${stats.averageRating} / 5` : "—"}
 </h3>
-<p>Reader Reviews</p>
+<p>{stats?.averageRating != null ? "Reader Reviews" : "Reviews (coming once they finish reading)"}</p>
               </div>
             </div>
 
@@ -264,7 +264,7 @@ function About() {
                 <h3>
   {stats?.satisfaction != null ? `${stats.satisfaction}%` : "—"}
 </h3>
-<p>Reader Satisfaction</p>
+<p>{stats?.satisfaction != null ? "Satisfaction" : "Satisfaction (so far, nobody asked for a refund)"}</p>
               </div>
             </div>
           </div>
@@ -278,7 +278,7 @@ function About() {
             <span className="cta-eyebrow">START EXPLORING TODAY</span>
             <h2 className="cta-headline">Ready to discover your next favorite book?</h2>
             <p className="cta-sub">
-              Join thousands of readers who start their literary journey on SAFAR EBOOKS every day.
+              Join our early readers and find your next favorite book on SAFAR EBOOKS.
             </p>
             <Button
               className="btn-cta-action"
